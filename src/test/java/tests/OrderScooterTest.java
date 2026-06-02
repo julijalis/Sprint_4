@@ -1,19 +1,16 @@
-import PageObjects.AboutRentPage;
-import PageObjects.MainPage;
-import PageObjects.ScooterForWhoPage;
-import org.junit.Rule;
+package tests;
+
+import base.BaseTest;
+import pageobjects.AboutRentPage;
+import pageobjects.ScooterForWhoPage;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
-import org.openqa.selenium.WebDriver;
-import javax.swing.*;
+
 import static org.junit.Assert.assertTrue;
 
 @RunWith(Parameterized.class)
-public class OrderScooterTest {
-
-    @Rule
-    public FactoryDriver factoryDriver = new FactoryDriver();
+public class OrderScooterTest extends BaseTest {
 
     private final String name;
     private final String surname;
@@ -54,17 +51,12 @@ public class OrderScooterTest {
     public static Object[][]data() {
         return new Object[][] {
                 {"Юлия", "Абрамова", "Ленина 20", "Черкизовская", "89117776644", "15.06.2026", "двое суток", "черный жемчуг", "не звонить", true},
-                {"Даниил", "Зуев", "Льва Толстого 30", "Сокольники", "89997776655", "13.07.2026", "шестеро суток", "серая безысходность", null, false},
+                {"Даниил", "Зуев", "Льва Толстого 30", "Сокольники", "89997776655", "13.07.2026", "шестеро суток", "серая безысходность", " ", false},
         };
     }
 
     @Test
     public void orderScooterShowsSuccessfulPopup() {
-        WebDriver driver = factoryDriver.getDriver();
-
-        MainPage mainPage = new MainPage(driver);
-        mainPage.openPage();
-        mainPage.acceptCookies();
 
         ScooterForWhoPage whoPage;
 

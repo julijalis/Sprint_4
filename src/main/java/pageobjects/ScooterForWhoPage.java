@@ -1,6 +1,9 @@
-package PageObjects;
+package pageobjects;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class ScooterForWhoPage {
 
@@ -47,8 +50,14 @@ public class ScooterForWhoPage {
 
     //выбрать станцию метро
     public void chooseMetroStation (String metro) {
-        driver.findElement(metroField).click();
-        driver.findElement(By.xpath(".//div[text()='" + metro + "']")).click();
+        WebElement input = driver.findElement(metroField);
+        input.click();
+        input.sendKeys(metro);
+
+        By option = By.xpath("//div[text()='" + metro + "']");
+
+        WebDriverWait wait = new WebDriverWait(driver, 5);
+        wait.until(ExpectedConditions.elementToBeClickable(option)).click();
     }
 
     //заполнить поле телефон

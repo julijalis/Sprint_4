@@ -1,4 +1,4 @@
-package PageObjects;
+package pageobjects;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
@@ -22,13 +22,16 @@ public class AboutRentPage {
     private final By commentField = By.xpath(".//input[@placeholder='Комментарий для курьера']");
 
     //кнопка Заказать
-    private final By orderButton = By.xpath(".//button[text()='Заказать']");
+    private final By orderButton = By.className("Button_Middle__1CSJM");
+
+    //попап подтверждения заказа
+    private final By confirmationOrderPopup = By.xpath("//div[contains(@class,'Order_Modal__YZ-d3')]");
 
     //кнопка Да
     private final By yesButton = By.xpath(".//button[text()='Да']");
 
     //попап успешного заказа
-    private final By popupSuccessfulOrder = By.className("Order_Modal__YZ-d3");
+    private final By popupSuccessfulOrder = By.xpath(".//div[text()='Заказ оформлен']");
 
     //объект вебдрайвера
     private WebDriver driver;
@@ -79,8 +82,9 @@ public class AboutRentPage {
 
     //Подтвердить согласие на оформление заказа
     public void confirmOrder() {
-        WebDriverWait wait = new WebDriverWait(driver, 10);
+        WebDriverWait wait = new WebDriverWait(driver, 15);
 
+        wait.until(ExpectedConditions.visibilityOfElementLocated(confirmationOrderPopup));
         wait.until(ExpectedConditions.elementToBeClickable(yesButton)).click();
     }
 
