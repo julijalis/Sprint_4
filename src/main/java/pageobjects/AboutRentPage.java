@@ -22,7 +22,7 @@ public class AboutRentPage {
     private final By commentField = By.xpath(".//input[@placeholder='Комментарий для курьера']");
 
     //кнопка Заказать
-    private final By orderButton = By.className("Button_Middle__1CSJM");
+    private final By orderButton = By.xpath("//div[contains(@class,'Order_Buttons')]//button[text()='Заказать']");
 
     //попап подтверждения заказа
     private final By confirmationOrderPopup = By.xpath("//div[contains(@class,'Order_Modal__YZ-d3')]");

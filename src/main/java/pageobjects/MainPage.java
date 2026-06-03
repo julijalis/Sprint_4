@@ -47,9 +47,9 @@ public class MainPage {
     }
 
     //метод проверки текста
-    public void checkText() {
+    public boolean checkText() {
         WebDriverWait wait = new WebDriverWait(driver, 10);
-        wait.until(ExpectedConditions.textToBePresentInElementLocated(areaOfFirstQuestion, text));
+        return wait.until(ExpectedConditions.textToBePresentInElementLocated(areaOfFirstQuestion, text));
     }
 
     //метод клика на копку Заказать вверху страницы
