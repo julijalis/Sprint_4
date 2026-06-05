@@ -8,14 +8,15 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class MainPage {
 
-    //вопрос 1
-    private final By firstQuestion = By.id("accordion__heading-0");
+    // Кнопка раскрытия вопросов по индексу (0–7)
+    private By getQuestion(int index) {
+        return By.id("accordion__heading-" + index);
+    }
 
-    //панель ответа на вопрос 1
-    private final By areaOfFirstQuestion = By.id("accordion__panel-0");
-
-    //ожидаемый текст ответа на вопрос 1
-    private final String text = "Сутки — 400 рублей. Оплата курьеру — наличными или картой.";
+    // Панель с ответом вопросы по индексу (0–7)
+    private By getAnswer(int index) {
+        return By.id("accordion__panel-" + index);
+    }
 
     //кнопка заказа вверху страницы
     private final By topOrderButton = By.className("Button_Button__ra12g");
@@ -39,17 +40,20 @@ public class MainPage {
         driver.get("https://qa-scooter.praktikum-services.ru/");
     }
 
-    //метод клика по стрелочке у вопроса
-    public void clickArrowOfQuestion () {
-        WebElement element = driver.findElement(firstQuestion);
+    //метод клика по вопросу по индексу
+    public void clickQuestion(int index) {
+        WebElement element = driver.findElement(getQuestion(index));
+
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", element);
         element.click();
     }
 
-    //метод проверки текста
-    public boolean checkText() {
+    //метод проверки текста ответа по индексу
+    public boolean checkAnswerText(int index, String expectedText) {
+        driver.findElement(getAnswer(index));
+
         WebDriverWait wait = new WebDriverWait(driver, 10);
-        return wait.until(ExpectedConditions.textToBePresentInElementLocated(areaOfFirstQuestion, text));
+        return wait.until(ExpectedConditions.textToBePresentInElementLocated(getAnswer(index), expectedText));
     }
 
     //метод клика на копку Заказать вверху страницы
